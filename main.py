@@ -223,33 +223,30 @@ if __name__ == "__main__":
     try:
         img_original = get_standard_image()
         
-        # DOWN-SCALING (64x64) agar perbandingan tetap adil dengan eksperimen sebelumnya
+        # DOWN-SCALING (64x64) agar perbandingan tetap adil di Tabel 2
         img_small = cv2.resize(img_original, (64, 64))
         img_noisy = add_gaussian_noise(img_small, std=30)
         
-        print(f"Dimensi citra kontrol: {img_noisy.shape} piksel.")
+        print(f"Dimensi citra: {img_noisy.shape} piksel.")
         
         # ==========================================
-        # VARIABEL KONTROL: TANPA BOBOT PENALTI (theta=0)
+        # SKENARIO EKSPERIMEN: DENGAN BOBOT NEGATIF (theta=200)
         # ==========================================
-        print("\nMemulai proses pemodelan graf (TANPA PENALTI)...")
-        # Perhatikan perubahan penalty_theta menjadi 0
-        image_graph_kontrol = build_image_graph(img_noisy, penalty_theta=0) 
+        print("\nMemulai proses pemodelan graf (DENGAN PENALTI BOBOT NEGATIF)...")
+        image_graph_eksperimen = build_image_graph(img_noisy, penalty_theta=200) 
         
         titik_awal = (5, 5)
         titik_akhir = (55, 55)
         
         # EKSEKUSI DIJKSTRA
-        print("\n[Dijkstra - Kontrol] Memulai pencarian rute...")
         rute_dijkstra, waktu_djk, memori_djk = dijkstra_segmentation(
-            graph=image_graph_kontrol, source=titik_awal, target=titik_akhir
+            graph=image_graph_eksperimen, source=titik_awal, target=titik_akhir
         )
         print(f"Hasil Dijkstra -> Waktu: {waktu_djk:.4f} detik | Memori: {memori_djk:.4f} MB | Panjang Rute: {len(rute_dijkstra)} piksel")
         
         # EKSEKUSI BELLMAN-FORD
-        print("\n[Bellman-Ford - Kontrol] Memulai pencarian rute...")
         rute_bf, waktu_bf, memori_bf = bellman_ford_segmentation(
-            graph=image_graph_kontrol, source=titik_awal, target=titik_akhir
+            graph=image_graph_eksperimen, source=titik_awal, target=titik_akhir
         )
         print(f"Hasil Bellman-Ford -> Waktu: {waktu_bf:.4f} detik | Memori: {memori_bf:.4f} MB | Panjang Rute: {len(rute_bf)} piksel")
         
