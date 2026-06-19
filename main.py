@@ -36,12 +36,12 @@ def show_images(original, noisy):
     
     plt.subplot(1, 2, 1)
     plt.imshow(original, cmap='gray')
-    plt.title("Citra Asli (Cameraman)")
+    plt.title("Real Image (Cameraman)")
     plt.axis('off')
     
     plt.subplot(1, 2, 2)
     plt.imshow(noisy, cmap='gray')
-    plt.title(f"Citra dengan Gaussian Noise")
+    plt.title(f"Image With Gaussian Noise")
     plt.axis('off')
     
     plt.tight_layout()
@@ -228,7 +228,7 @@ if __name__ == "__main__":
         img_noisy = add_gaussian_noise(img_small, std=30)
         
         print(f"Dimensi citra: {img_noisy.shape} piksel.")
-        
+        show_images(img_small, img_noisy)
         # ==========================================
         # SKENARIO EKSPERIMEN: DENGAN BOBOT NEGATIF (theta=200)
         # ==========================================
